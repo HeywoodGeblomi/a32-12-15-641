@@ -1,0 +1,16 @@
+loaded 641
+total=565722720
+conflicts=0 count=0
+conflicts=1 count=647
+conflicts=2 count=166
+conflicts=3 count=925
+conflicts=4 count=3755
+conflicts=5 count=10663
+conflicts=6 count=22148
+conflicts=7 count=40370
+conflicts=8 count=85338
+conflicts>8 count=565558708
+
+real	0m20.728s
+user	2m39.046s
+sys	0m0.044s
