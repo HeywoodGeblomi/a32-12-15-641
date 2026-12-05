@@ -41,7 +41,7 @@ def main(path, emit_bits=False):
         if d<D: bad+=1
     if bad: print("FAIL pairs with distance <",D,":",bad); ok=False
     maxov=W-mind//2
-    print(f"file={path} words={len(ws)} min_distance={mind} max_overlap={maxov} weights_all_{W}={all(bin(x).count('1')==W for x in ws)} distinct={len(set(ws))==len(ws)} -> {'PASS' if ok else 'FAIL'}")
+    print(f"file={path} words={len(ws)} min_distance={mind} max_overlap={maxov} weights_all_{W}={all(bin(x).count('1')==W for x in ws)} distinct={len(set(ws))==len(ws)} -> {'PASS' if ok else 'FAIL'}", file=sys.stderr if emit_bits else sys.stdout)
     if emit_bits and ok:
         for x in ws:
             print(f"{x:032b}")
