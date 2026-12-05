@@ -10,18 +10,23 @@ sha256 of `best641.txt`: `d52fd13fa26ee5eb3b2fa9ea934960e0b23e7e1fb75558e09a4824
 ```
 python3 verify.py best641.txt
 # file=best641.txt words=641 min_distance=12 max_overlap=9 weights_all_15=True distinct=True -> PASS
+
+python3 verify.py best641.txt --emit-bits > best641.bits.txt
 ```
-`verify.py` is a standalone pure-Python checker that shares no code with the search programs. It checks length, weight, distinctness, and every pairwise distance.
+`verify.py` is a standalone pure-Python checker. It checks length, weight, distinctness, and every pairwise distance. `--emit-bits` writes one 32-character 0/1 string per line (MSB first) for direct archival with Brouwer's tables.
 
 ## Context
-- As of 2026-12-05, Brouwer's table of constant-weight codes lists A(32,12,15) as 640 to 2511. The 640 is `a32.12.15.640H`, due to Allen. This 641-word code was found by local search started from that 640.
-- Searches that did not start from the 640 also reached 641-word codes, but they differ from this one by 56–58 words.
+- As of 2026-12-05, Brouwer's table of constant-weight codes lists A(32,12,15) as 640 to 2511. The 640 is `a32.12.15.640H`, due to Allen.
+- This 641 was found by local search. Unseeded ILS runs also reached 641-word codes that share roughly 583–585 words with this one (differ by 56–58), placing them in the same local basin around the 640 core.
 - No claim of novelty or priority is made.
 
 ## Method
-1. An exhaustive scan of all C(32,15) = 565,722,720 subsets of size 15 built a pool of candidate words with few conflicts.
+1. An exhaustive scan of all C(32,15) = 565,722,720 weight-15 words built a pool of candidates that conflict with at most a small threshold against the reference code `a32.12.15.640H` (the archived 640). This is why even unseeded runs stayed inside a ~585-word shared core.
 2. A seeded iterated local search then looked for the largest conflict-free set in that pool. Fifteen of 22 runs reached 641, and none reached 642.
 3. A bit-swap tabu search fixed at 642 words got no lower than 4 conflicting pairs.
+
+## The 642 barrier
+Jumping from a structured seed via a large 46-out/47-in swap into a code with trivial automorphism group, then hitting a 4-conflict floor under bit-swap tabu search, is classic symmetry-breaking saturation. Reaching 642+ typically requires either abandoning that ~585-word core entirely or searching over prescribed automorphism subgroups (orbit/clique formulations) rather than local word perturbations.
 
 ## Not improved beyond 641
 - The code is maximal: an exhaustive check showed that no weight-15 word can be added to it.
