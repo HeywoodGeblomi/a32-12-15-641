@@ -88,6 +88,29 @@ python3 certs/exchange_cert.py best646.txt scan_le4.txt 4
 
 `construction/scan.c` is identical to `certs/scan.c`. The maximality histogram belongs on stdout; a run on 6 cores took about 41 seconds and matched `certs/scan_best646.log`.
 
+## Contributed by Tater
+
+Tater contributed two 643-word codes and a supporting census, in `contrib/tater/`.
+
+The codes are `contrib/tater/best643_g3_1F29CD_s1.txt` and `contrib/tater/best643_g3_1F29CD_k3s2.txt`. Tater reports that they come from the g3 code Tr(ax^3+bx)+c, inequivalent to the E2048/BCH-derived code used for the 646s above. The method, as reported by Tater, was the tabu search in `construction/ktabu.c`, started from the 572-word layer of coset class 1F29CD, with pools of words having at most 2 or at most 3 conflicts against that layer.
+
+Both files were checked with `verify.py` and with a separate pairwise check: 643 distinct weight-15 words, minimum distance 12, maximum overlap 9. An exhaustive scan with `construction/scan.c` found no weight-15 word with zero conflicts against either code, so both are maximal. The two codes share 555 words with each other and share no words with `best646.txt` or with any of the four other codes in `codes_646/`.
+
+```
+python3 verify.py contrib/tater/best643_g3_1F29CD_s1.txt contrib/tater/best643_g3_1F29CD_k3s2.txt
+# file=... words=643 min_distance=12 max_overlap=9 weights_all_15=True distinct=True -> PASS
+```
+
+sha256 of `contrib/tater/best643_g3_1F29CD_s1.txt`: `1c1da275c1e6fd78009b8e93469da57b3c33f0ba6335bdb7a792e2b2b30fe9b8`
+
+sha256 of `contrib/tater/best643_g3_1F29CD_k3s2.txt`: `8f3f1bc609400860dd6f93ebcff677d2308857aad94d989741e55d64c422476e`
+
+Tater also reports an exact CP-SAT solve, proven optimal, finding no code of 644 or more inside C plus all words with at most 3 conflicts against C. That computation was not re-run here.
+
+The files `contrib/tater/census_summary.txt`, `contrib/tater/orbits_g3.txt`, and `contrib/tater/orbits_g5.txt` are, as reported by Tater, an exact symmetry-class census of 218 layer classes each for g3 and g5. The two summary blocks list 218 classes each.
+
+These 643-word codes are a best found in this construction. That is not a statement about the value of A(32,12,15).
+
 ## Earlier result: a verified 641-word code
 
 `best641.txt` holds a 641-word code for the same parameters, found earlier by local search starting from Allen's 640H. The remainder of this section is the original account of that result.
