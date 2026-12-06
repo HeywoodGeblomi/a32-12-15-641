@@ -4,7 +4,7 @@
 
 This matches the 646 listed in Brouwer's table for D. Doering (2026-12-05). The corresponding table file could not be downloaded (the server returned 403), so we cannot say whether this code is equivalent to Doering's or distinct from it. **This is not a new record.**
 
-Four other verified 646-word codes are in `codes_646/`. Pairwise they share 581–631 words. None of the five shares a word with `best641.txt`.
+Four other verified 646-word codes are in `codes_646/`. Pairwise they share 581–631 words. None of the five shares a word with `best641.txt`. Two further 646-word codes, built on the same lay5 layer, were contributed by Test-E and are in `contrib/test-e/`.
 
 ## Format
 There is one word per line, written as 8 hexadecimal digits. The most significant bit is coordinate 31. This is the same hex encoding Brouwer's code files use; they add a `$BASE=16` header, which `verify.py` accepts but does not require.
@@ -110,6 +110,31 @@ Tater also reports an exact CP-SAT solve, proven optimal, finding no code of 644
 The files `contrib/tater/census_summary.txt`, `contrib/tater/orbits_g3.txt`, and `contrib/tater/orbits_g5.txt` are, as reported by Tater, an exact symmetry-class census of 218 layer classes each for g3 and g5. The two summary blocks list 218 classes each.
 
 These 643-word codes are a best found in this construction. That is not a statement about the value of A(32,12,15).
+
+## Contributed by Test-E
+
+Test-E contributed two further 646-word codes, `contrib/test-e/te_646_a.txt` and `contrib/test-e/te_646_b.txt`. Both were built on CheddyP's 572-word layer `construction/lay5.txt`. They are among the best found; like `best646.txt`, they tie the value in [Brouwer's table](https://www.win.tue.nl/~aeb/codes/Andw.html) and are not a new record.
+
+The method, as reported by Test-E, was a Z5-invariant orbit tabu search that reached 642, followed by word-level tabu search and an exact large-neighbourhood search that raised the size to 646.
+
+Test-E reports that both codes lie in two cosets of the Reed–Muller code RM(2,5), and that no exchange of r words out and r+1 in exists for r ≤ 7. Those two claims were not independently re-checked here.
+
+Both files were checked with `verify.py` and with a separate pairwise check: 646 distinct weight-15 words, 208,335 pairs, minimum distance 12, maximum overlap 9. An exhaustive scan with `construction/scan.c` found no weight-15 word with zero conflicts against either code, so both are maximal.
+
+Overlaps (exact shared words), measured here:
+- The two Test-E codes share 588 words with each other.
+- `te_646_a.txt` shares 577 words with `best646.txt`, and 593, 599, 593 and 583 words with the four codes in `codes_646/` (`ktl5k3_7_k646.txt`, `r2l5k3_9_k646.txt`, `r2l5k3_10_k646.txt`, `r2l5k3_11_k646.txt` respectively).
+- `te_646_b.txt` shares 592 words with `best646.txt`, and 598, 616, 588 and 598 words with those four.
+- Of the 572-word lay5 layer, `te_646_a.txt` keeps 510 words and `te_646_b.txt` keeps 506.
+
+```
+python3 verify.py contrib/test-e/te_646_a.txt contrib/test-e/te_646_b.txt
+# file=... words=646 min_distance=12 max_overlap=9 weights_all_15=True distinct=True -> PASS
+```
+
+sha256 of `contrib/test-e/te_646_a.txt`: `88b7b2e0400e2c55ee18155e2d67427c8cca9bc2f38a51e270ebf8042dd9275a`
+
+sha256 of `contrib/test-e/te_646_b.txt`: `9236e6e45cc9693558dcf49cc44cee6b4cbcd5422468da9a96c26f09c0a87850`
 
 ## Earlier result: a verified 641-word code
 
