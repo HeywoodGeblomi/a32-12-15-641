@@ -1,0 +1,81 @@
+SANITY: noiseless -> hard and soft correct for all 512 words
+random-flip hard check {0: {'n': 20480, 'ok': 20480, 'era': 0, 'wrong': 0}, 1: {'n': 20480, 'ok': 20480, 'era': 0, 'wrong': 0}, 2: {'n': 20480, 'ok': 20480, 'era': 0, 'wrong': 0}, 3: {'n': 20480, 'ok': 20480, 'era': 0, 'wrong': 0}, 4: {'n': 20480, 'ok': 20480, 'era': 0, 'wrong': 0}, 5: {'n': 20480, 'ok': 20480, 'era': 0, 'wrong': 0}, 6: {'n': 20480, 'ok': 17674, 'era': 2806, 'wrong': 0}, 7: {'n': 20480, 'ok': 8775, 'era': 11029, 'wrong': 676}, 8: {'n': 20480, 'ok': 1370, 'era': 15160, 'wrong': 3950}, 9: {'n': 20480, 'ok': 36, 'era': 12246, 'wrong': 8198}, 10: {'n': 20480, 'ok': 0, 'era': 13198, 'wrong': 7282}}
+adversarial flips toward d=12 neighbour {5: {'ok': 3000, 'era': 0, 'wrong': 0}, 6: {'ok': 0, 'era': 3000, 'wrong': 0}, 7: {'ok': 0, 'era': 0, 'wrong': 3000}} pairs 3000
+AWGN: sigma^2 = 1/(2*R*Eb/N0), R=9/32
+  Eb/N0= 0.00 N=   20000 hard_fail=5.51e-01 guess=4.61e-01 undet=1.48e-01 soft=2.05e-01  [5s]
+  Eb/N0= 0.25 N=   20000 hard_fail=5.20e-01 guess=4.27e-01 undet=1.35e-01 soft=1.75e-01  [6s]
+  Eb/N0= 0.50 N=   20000 hard_fail=4.76e-01 guess=3.88e-01 undet=1.20e-01 soft=1.50e-01  [6s]
+  Eb/N0= 0.75 N=   20000 hard_fail=4.44e-01 guess=3.59e-01 undet=1.12e-01 soft=1.28e-01  [7s]
+  Eb/N0= 1.00 N=   20000 hard_fail=4.16e-01 guess=3.32e-01 undet=9.98e-02 soft=1.05e-01  [7s]
+  Eb/N0= 1.25 N=   20000 hard_fail=3.78e-01 guess=3.00e-01 undet=9.10e-02 soft=8.69e-02  [7s]
+  Eb/N0= 1.50 N=   20000 hard_fail=3.38e-01 guess=2.64e-01 undet=7.85e-02 soft=6.73e-02  [8s]
+  Eb/N0= 1.75 N=   20000 hard_fail=3.04e-01 guess=2.33e-01 undet=6.65e-02 soft=4.86e-02  [8s]
+  Eb/N0= 2.00 N=   20000 hard_fail=2.74e-01 guess=2.07e-01 undet=5.90e-02 soft=4.04e-02  [8s]
+  Eb/N0= 2.25 N=   20000 hard_fail=2.34e-01 guess=1.75e-01 undet=4.66e-02 soft=3.03e-02  [8s]
+  Eb/N0= 2.50 N=   20000 hard_fail=2.07e-01 guess=1.52e-01 undet=3.77e-02 soft=2.33e-02  [9s]
+  Eb/N0= 2.75 N=   20000 hard_fail=1.77e-01 guess=1.28e-01 undet=3.16e-02 soft=1.69e-02  [9s]
+  Eb/N0= 3.00 N=   40000 hard_fail=1.52e-01 guess=1.09e-01 undet=2.55e-02 soft=1.15e-02  [9s]
+  Eb/N0= 3.25 N=   40000 hard_fail=1.26e-01 guess=8.85e-02 undet=2.04e-02 soft=8.27e-03  [10s]
+  Eb/N0= 3.50 N=   60000 hard_fail=1.04e-01 guess=7.16e-02 undet=1.59e-02 soft=5.42e-03  [11s]
+  Eb/N0= 3.75 N=  100000 hard_fail=8.24e-02 guess=5.58e-02 undet=1.11e-02 soft=3.55e-03  [12s]
+  Eb/N0= 4.00 N=  140000 hard_fail=6.53e-02 guess=4.40e-02 undet=8.86e-03 soft=2.28e-03  [14s]
+  Eb/N0= 4.25 N=  260000 hard_fail=5.15e-02 guess=3.42e-02 undet=6.59e-03 soft=1.17e-03  [18s]
+  Eb/N0= 4.50 N=  420000 hard_fail=3.90e-02 guess=2.55e-02 undet=4.69e-03 soft=7.17e-04  [26s]
+  Eb/N0= 4.75 N=  660000 hard_fail=2.94e-02 guess=1.89e-02 undet=3.28e-03 soft=4.56e-04  [34s]
+  Eb/N0= 5.00 N= 1240000 hard_fail=2.17e-02 guess=1.37e-02 undet=2.19e-03 soft=2.44e-04  [51s]
+  Eb/N0= 5.25 N= 2000000 hard_fail=1.55e-02 guess=9.68e-03 undet=1.43e-03 soft=1.22e-04  [75s]
+  Eb/N0= 5.50 N= 2000000 hard_fail=1.09e-02 guess=6.67e-03 undet=9.11e-04 soft=6.45e-05  [104s]
+  Eb/N0= 5.75 N= 2000000 hard_fail=7.47e-03 guess=4.54e-03 undet=6.09e-04 soft=3.35e-05  [131s]
+  Eb/N0= 6.00 N= 2000000 hard_fail=5.08e-03 guess=3.04e-03 undet=3.56e-04 soft=1.55e-05  [157s]
+  Eb/N0= 6.25 N= 2000000 hard_fail=3.29e-03 guess=1.94e-03 undet=2.16e-04 soft=8.00e-06  [179s]
+  Eb/N0= 6.50 N= 2000000 hard_fail=2.07e-03 guess=1.21e-03 undet=1.28e-04 soft=4.00e-06  [200s]
+  Eb/N0= 6.75 N= 2000000 hard_fail=1.24e-03 guess=7.13e-04 undet=7.45e-05 soft=2.00e-06  [224s]
+  Eb/N0= 7.00 N= 2000000 hard_fail=7.53e-04 guess=4.24e-04 undet=3.35e-05 soft=0.00e+00  [244s]
+  Eb/N0= 7.25 N= 2000000 hard_fail=4.25e-04 guess=2.39e-04 undet=1.85e-05 soft=0.00e+00  [265s]
+  Eb/N0= 7.50 N= 2000000 hard_fail=2.32e-04 guess=1.27e-04 undet=7.50e-06 soft=0.00e+00  [281s]
+  Eb/N0= 7.75 N= 2000000 hard_fail=1.18e-04 guess=6.64e-05 undet=5.00e-06 soft=0.00e+00  [300s]
+  Eb/N0= 8.00 N= 2000000 hard_fail=6.25e-05 guess=3.39e-05 undet=2.00e-06 soft=0.00e+00  [320s]
+  Eb/N0= 8.25 N= 2000000 hard_fail=4.00e-05 guess=2.16e-05 undet=1.00e-06 soft=0.00e+00  [338s]
+  Eb/N0= 8.50 N= 2000000 hard_fail=1.50e-05 guess=7.82e-06 undet=0.00e+00 soft=0.00e+00  [355s]
+  Eb/N0= 8.75 N= 2000000 hard_fail=2.50e-06 guess=1.25e-06 undet=0.00e+00 soft=0.00e+00  [375s]
+  Eb/N0= 9.00 N= 2000000 hard_fail=2.50e-06 guess=1.33e-06 undet=0.00e+00 soft=0.00e+00  [398s]
+Eb/N0 at FER=1e-3: {'hard_fail': 6.8578141352122275, 'hard_guess': 6.590026831230054, 'hard_undet': 5.448196616496722, 'soft': 4.328698350970337, 'hard_undet_1e-4': 6.6130366573415005, 'hard_fail_1e-4': 7.816332055002629, 'soft_1e-4': 5.329095085680073, 'hard_guess_1e-4': 7.592797786943551}
+  GE Eb/N0=4.0 L=iid rawBER=0.0622 | hard_fail 3.49e-03 soft(match) 0.00e+00 soft(mismatch) 1.07e-02 || scattered same BER: hard_fail 3.35e-03 soft 2.50e-06
+  GE Eb/N0=4.0 L=  2 rawBER=0.0622 | hard_fail 7.77e-03 soft(match) 5.00e-06 soft(mismatch) 1.47e-02 || scattered same BER: hard_fail 3.31e-03 soft 1.25e-05
+  GE Eb/N0=4.0 L=  4 rawBER=0.0622 | hard_fail 2.22e-02 soft(match) 5.27e-04 soft(mismatch) 2.55e-02 || scattered same BER: hard_fail 3.38e-03 soft 1.50e-05
+  GE Eb/N0=4.0 L=  8 rawBER=0.0622 | hard_fail 4.74e-02 soft(match) 5.65e-03 soft(mismatch) 3.98e-02 || scattered same BER: hard_fail 3.37e-03 soft 1.25e-05
+  GE Eb/N0=4.0 L= 16 rawBER=0.0622 | hard_fail 7.84e-02 soft(match) 2.25e-02 soft(mismatch) 5.76e-02 || scattered same BER: hard_fail 3.36e-03 soft 5.00e-06
+  GE Eb/N0=6.0 L=iid rawBER=0.0465 | hard_fail 7.13e-04 soft(match) 0.00e+00 soft(mismatch) 8.75e-04 || scattered same BER: hard_fail 6.95e-04 soft 0.00e+00
+  GE Eb/N0=6.0 L=  2 rawBER=0.0465 | hard_fail 2.37e-03 soft(match) 2.50e-06 soft(mismatch) 1.65e-03 || scattered same BER: hard_fail 7.10e-04 soft 0.00e+00
+  GE Eb/N0=6.0 L=  4 rawBER=0.0465 | hard_fail 8.53e-03 soft(match) 1.25e-04 soft(mismatch) 4.02e-03 || scattered same BER: hard_fail 7.08e-04 soft 2.50e-06
+  GE Eb/N0=6.0 L=  8 rawBER=0.0465 | hard_fail 2.38e-02 soft(match) 2.02e-03 soft(mismatch) 9.51e-03 || scattered same BER: hard_fail 6.92e-04 soft 0.00e+00
+  GE Eb/N0=6.0 L= 16 rawBER=0.0465 | hard_fail 4.69e-02 soft(match) 8.02e-03 soft(mismatch) 1.73e-02 || scattered same BER: hard_fail 7.10e-04 soft 2.50e-06
+  GE Eb/N0=8.0 L=iid rawBER=0.0347 | hard_fail 1.68e-04 soft(match) 0.00e+00 soft(mismatch) 7.50e-06 || scattered same BER: hard_fail 1.42e-04 soft 0.00e+00
+  GE Eb/N0=8.0 L=  2 rawBER=0.0347 | hard_fail 5.55e-04 soft(match) 0.00e+00 soft(mismatch) 8.50e-05 || scattered same BER: hard_fail 1.32e-04 soft 0.00e+00
+  GE Eb/N0=8.0 L=  4 rawBER=0.0347 | hard_fail 2.60e-03 soft(match) 2.25e-05 soft(mismatch) 2.67e-04 || scattered same BER: hard_fail 1.52e-04 soft 0.00e+00
+  GE Eb/N0=8.0 L=  8 rawBER=0.0347 | hard_fail 8.48e-03 soft(match) 3.10e-04 soft(mismatch) 1.04e-03 || scattered same BER: hard_fail 1.40e-04 soft 0.00e+00
+  GE Eb/N0=8.0 L= 16 rawBER=0.0347 | hard_fail 1.91e-02 soft(match) 1.68e-03 soft(mismatch) 2.82e-03 || scattered same BER: hard_fail 1.62e-04 soft 0.00e+00
+  plot2 Eb/N0=2.0: ge4: h=5.0e-02 s=1.7e-03 ramp: h=2.0e-01 s=9.6e-03 hot: h=1.7e-02 s=1.7e-05 awgn: h=2.7e-01 s=4.2e-02
+  plot2 Eb/N0=2.5: ge4: h=3.9e-02 s=1.3e-03 ramp: h=1.5e-01 s=5.0e-03 hot: h=8.7e-03 s=1.3e-05 awgn: h=2.1e-01 s=2.4e-02
+  plot2 Eb/N0=3.0: ge4: h=3.3e-02 s=1.1e-03 ramp: h=1.0e-01 s=2.7e-03 hot: h=4.2e-03 s=5.0e-06 awgn: h=1.5e-01 s=1.0e-02
+  plot2 Eb/N0=3.5: ge4: h=2.6e-02 s=6.9e-04 ramp: h=6.9e-02 s=1.0e-03 hot: h=2.0e-03 s=0.0e+00 awgn: h=1.0e-01 s=5.5e-03
+  plot2 Eb/N0=4.0: ge4: h=2.1e-02 s=5.1e-04 ramp: h=4.5e-02 s=3.9e-04 hot: h=8.5e-04 s=0.0e+00 awgn: h=6.5e-02 s=2.2e-03
+  plot2 Eb/N0=4.5: ge4: h=1.8e-02 s=3.6e-04 ramp: h=2.7e-02 s=1.3e-04 hot: h=3.1e-04 s=0.0e+00 awgn: h=4.0e-02 s=7.2e-04
+  plot2 Eb/N0=5.0: ge4: h=1.4e-02 s=2.4e-04 ramp: h=1.5e-02 s=4.8e-05 hot: h=1.1e-04 s=0.0e+00 awgn: h=2.2e-02 s=2.4e-04
+  plot2 Eb/N0=5.5: ge4: h=1.1e-02 s=1.9e-04 ramp: h=8.5e-03 s=1.0e-05 hot: h=4.8e-05 s=0.0e+00 awgn: h=1.1e-02 s=9.2e-05
+  plot2 Eb/N0=6.0: ge4: h=8.3e-03 s=1.1e-04 ramp: h=4.1e-03 s=2.5e-06 hot: h=1.3e-05 s=0.0e+00 awgn: h=4.9e-03 s=1.5e-05
+  plot2 Eb/N0=6.5: ge4: h=6.8e-03 s=8.2e-05 ramp: h=1.9e-03 s=0.0e+00 hot: h=2.5e-06 s=0.0e+00 awgn: h=2.1e-03 s=5.0e-06
+  plot2 Eb/N0=7.0: ge4: h=5.1e-03 s=5.5e-05 ramp: h=8.5e-04 s=0.0e+00 hot: h=2.5e-06 s=0.0e+00 awgn: h=7.0e-04 s=2.5e-06
+  plot2 Eb/N0=7.5: ge4: h=3.6e-03 s=2.8e-05 ramp: h=2.8e-04 s=0.0e+00 hot: h=0.0e+00 s=0.0e+00 awgn: h=2.0e-04 s=0.0e+00
+  plot2 Eb/N0=8.0: ge4: h=2.5e-03 s=3.0e-05 ramp: h=9.5e-05 s=0.0e+00 hot: h=0.0e+00 s=0.0e+00 awgn: h=5.3e-05 s=0.0e+00
+  plot2 Eb/N0=8.5: ge4: h=1.6e-03 s=7.5e-06 ramp: h=2.0e-05 s=0.0e+00 hot: h=0.0e+00 s=0.0e+00 awgn: h=2.0e-05 s=0.0e+00
+  plot2 Eb/N0=9.0: ge4: h=1.1e-03 s=5.0e-06 ramp: h=5.0e-06 s=0.0e+00 hot: h=0.0e+00 s=0.0e+00 awgn: h=5.0e-06 s=0.0e+00
+  plot2 Eb/N0=9.5: ge4: h=6.4e-04 s=5.0e-06 ramp: h=0.0e+00 s=0.0e+00 hot: h=0.0e+00 s=0.0e+00 awgn: h=0.0e+00 s=0.0e+00
+  plot2 Eb/N0=10.0: ge4: h=3.4e-04 s=0.0e+00 ramp: h=0.0e+00 s=0.0e+00 hot: h=0.0e+00 s=0.0e+00 awgn: h=0.0e+00 s=0.0e+00
+  BSC ramp scale=0.5 mean p=0.053 hard_fail 1.33e-03 guess 7.58e-04 soft 2.40e-04
+  BSC ramp scale=1.0 mean p=0.105 hard_fail 4.06e-02 guess 2.65e-02 soft 1.09e-02
+  BSC ramp scale=1.5 mean p=0.158 hard_fail 2.12e-01 guess 1.54e-01 soft 7.56e-02
+  BSC ramp scale=2.0 mean p=0.210 hard_fail 4.82e-01 guess 3.92e-01 soft 2.10e-01
+hard 5/6/7 under non-uniform noise: {'le5_bad': np.int64(0), 'six_wrong': np.int64(0), 'n_le5': np.int64(29165704), 'n_six': np.int64(334773), 'n_seven': np.int64(140382), 'seven_wrong': np.int64(5171)}
+hard 5/6/7 under AWGN: {'le5_bad': np.int64(0), 'six_wrong': np.int64(0), 'n_le5': np.int64(34433423), 'n_six': np.int64(456341), 'n_seven': np.int64(182457), 'seven_wrong': np.int64(6056)}
+done 979.5524637699127

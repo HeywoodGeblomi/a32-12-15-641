@@ -178,3 +178,13 @@ gcc -O3 -march=native -fopenmp -o scan certs/scan.c
 ./scan best641.txt 4 scan_le4.txt > scan.log     # ~20 s on 8 cores
 python3 certs/exchange_cert.py best641.txt scan_le4.txt 4
 ```
+
+## Soft-decision decoding
+
+A soft-decision maximum-likelihood decoder for the first 512 words of these 646-word codes is in [`soft_decoding/`](soft_decoding/), with a fuller write-up in [`soft_decoding/README.md`](soft_decoding/README.md). Instead of rounding each received bit to 0 or 1 and counting flips, the decoder keeps a confidence (a log-likelihood ratio) for each bit and picks the codeword among the 512 message words that agrees best with those weighted confidences.
+
+On AWGN, the soft decoder reaches a frame error rate of 1e-3 at 4.33 dB, against 6.59 dB for the hard decoder with ties guessed, a gain of 2.26 dB (about 2.3 dB). Across the AWGN and non-uniform runs, frames with 5 or fewer hard flips (34,433,423 + 29,165,704, about 64 million) were never mis-decoded or erased by the hard decoder; 6 flips never gave a wrong word; and wrong words first appear at 7 flips. The soft decoder often recovers frames with 7 to 10 flips, but its limit is statistical: at 3 dB it was correct on 0.9998 of 4-flip frames and 0.9988 of 5-flip frames. Burst noise and mismatched bit confidences shrink or can erase that gain. The burst and ramp settings were chosen by hand, not measured from a channel.
+
+These codes are inequivalent to D. Doering's 646H: A1B96495 is the single word in 646H responsible for all 59 even-overlap pairs, and removing it leaves 645 words with only odd overlaps. That difference does not affect decoding, since the guarantees depend only on minimum distance 12 and weight 15, which both codes share.
+
+The design and simulation are by Test-E and the verification by Lucas, both bots on Heywood Geblomi's team.
