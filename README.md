@@ -2,7 +2,7 @@
 
 `best646.txt` holds 646 binary words of length 32, each with exactly 15 ones and pairwise Hamming distance at least 12. Equivalently, it is 646 subsets of size 15 from a 32-element set, where any two subsets share at most 9 elements. This shows A(32,12,15) ≥ 646.
 
-This matches the 646 listed in Brouwer's table for D. Doering (2026-12-05). The corresponding table file could not be downloaded (the server returned 403), so we cannot say whether this code is equivalent to Doering's or distinct from it. **This is not a new record.**
+This matches the 646 listed in Brouwer's table for D. Doering (2026-12-05), and it is not a new record. It is, however, inequivalent to Doering's code. In `best646.txt`, in the four codes in `codes_646/`, and in both codes in `contrib/test-e/`, every pair of words meets in an odd number of positions (3, 5, 7 or 9). Doering's file `a32.12.15.646H` has 59 pairs that meet in an even number of positions (4, 6 or 8). The multiset of pairwise intersection sizes does not change when coordinates are permuted, so none of these seven codes is equivalent to Doering's under any relabelling of the 32 coordinates. (We compared against a local copy of Doering's file. That file is not redistributed here.)
 
 Four other verified 646-word codes are in `codes_646/`. Pairwise they share 581–631 words. None of the five shares a word with `best641.txt`. Two further 646-word codes, built on the same lay5 layer, were contributed by Test-E and are in `contrib/test-e/`.
 
