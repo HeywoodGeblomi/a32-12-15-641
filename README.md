@@ -1,26 +1,103 @@
-# A(32,12,15): a verified 641-word constant-weight code
+# A(32,12,15): a verified 646-word constant-weight code
 
-`best641.txt` holds 641 binary words of length 32, each with exactly 15 ones and pairwise Hamming distance at least 12. Equivalently, it is 641 subsets of size 15 from a 32-element set, where any two subsets share at most 9 elements. This shows A(32,12,15) ≥ 641.
+`best646.txt` holds 646 binary words of length 32, each with exactly 15 ones and pairwise Hamming distance at least 12. Equivalently, it is 646 subsets of size 15 from a 32-element set, where any two subsets share at most 9 elements. This shows A(32,12,15) ≥ 646.
+
+This matches the 646 listed in Brouwer's table for D. Doering (2026-12-05). The corresponding table file could not be downloaded (the server returned 403), so we cannot say whether this code is equivalent to Doering's or distinct from it. **This is not a new record.**
+
+Four other verified 646-word codes are in `codes_646/`. Pairwise they share 581–631 words. None of the five shares a word with `best641.txt`.
 
 ## Format
 There is one word per line, written as 8 hexadecimal digits. The most significant bit is coordinate 31. This is the same hex encoding Brouwer's code files use; they add a `$BASE=16` header, which `verify.py` accepts but does not require.
+
+sha256 of `best646.txt`: `8d357fd935c9d6c599060d868e11cc67f3e24353ca3d961b21b180073e9a00cc`
+
 sha256 of `best641.txt`: `d52fd13fa26ee5eb3b2fa9ea934960e0b23e7e1fb75558e09a4824e10aa5de39`
+
+A `SHA256SUMS` file lists hashes for every file in the repository.
 
 ## Verify
 ```
+python3 verify.py best646.txt
+# file=best646.txt words=646 min_distance=12 max_overlap=9 weights_all_15=True distinct=True -> PASS
+
 python3 verify.py best641.txt
 # file=best641.txt words=641 min_distance=12 max_overlap=9 weights_all_15=True distinct=True -> PASS
 
-python3 verify.py best641.txt --emit-bits > best641.bits.txt
+python3 verify.py best646.txt --emit-bits > best646.bits.txt
 ```
-`verify.py` is a standalone pure-Python checker that shares no code with the search programs. It checks length, weight, distinctness, and every pairwise distance. `--emit-bits` writes one 32-character 0/1 string per line (MSB first) to stdout, and sends the PASS/FAIL summary to stderr so the output file holds only the 641 words.
+`verify.py` is a standalone pure-Python checker that shares no code with the search programs. It checks length, weight, distinctness, and every pairwise distance. `--emit-bits` writes one 32-character 0/1 string per line (MSB first) to stdout, and sends the PASS/FAIL summary to stderr so the output file holds only the words.
 
-## Context
-- As of 2026-12-05, Brouwer's table of constant-weight codes lists A(32,12,15) as 640 to 2511. The 640 is `a32.12.15.640H`, due to Allen.
+## Construction of the 646
+These 646s were not found by local search around `best641.txt` or around Allen's 640H. They come from a different 572-word base layer, in a different orbit under AΓL(1,32) from the layer that underlies 640H and `best641.txt`.
+
+1. Let E be the extended binary BCH code [32,11,12], built by `construction/mkbch.py` (GF(32) with x^5+x^2+1; zeros the cyclotomic cosets of 1, 3, 5 and 7; overall parity at coordinate 31).
+2. The weight-15 layers of E-cosets have size at most 572. Each such layer is obtained by deleting one coordinate from the weight-16 words of a deep-hole coset.
+3. The layer used here is `construction/lay5.txt` (572 words; sha256 `799bfbc56bc550881ae8976b6e8fb57c8067a910dd0381c31a0bdd1a7819ec46`). It is the weight-15 layer of the coset with representative `000190F1`, deleting coordinate 0.
+4. An exhaustive scan of all C(32,15) = 565,722,720 weight-15 words (`construction/scan.c`) collected every word with at most 3 conflicts against this layer. A conflict is an overlap of 10 or more positions. The pool has 84,972 words.
+5. A fixed-k minimum-conflict tabu search (`construction/ktabu.c`) started from the layer, filled up to 640 words from the lowest-conflict bucket of the pool, and raised k whenever a conflict-free set of the current size was found. With seed 6 and a 660-second cap, a 646 was found after 150 seconds of CPU time. That file is `best646.txt`. Seeds 7, 9, 10 and 11 likewise reached 646; those codes are in `codes_646/`.
+
+Each of these 646s keeps 505–513 words of the layer (which avoids coordinate 0) and adds 133–141 patch words through coordinate 0.
+
+## Certificates on best646.txt
+Computed exhaustively; the logs are in `certs/`:
+- The code is maximal: no weight-15 word can be added to it (`certs/scan_best646.log`, where the conflicts=0 count is 0). The same holds for the four codes in `codes_646/`.
+- No exchange of 3 words out and 4 in, or of 4 out and 5 in, exists (`certs/exchange_r3_best646.log`, `certs/exchange_r4_best646.log`). This says nothing about larger exchanges.
+- The automorphism group, as a subgroup of S32, is trivial (computed by colour refinement and individualisation backtracking). The same holds for the other four 646s. The 572-word layer itself has automorphism group C5.
+
+These facts concern these specific codes only. They are not an upper bound on A(32,12,15).
+
+## Not improved beyond 646 (heuristic)
+Every search aimed at 647 stalled with exactly one conflicting pair remaining. That includes:
+- the same tabu search on larger pools (words with up to 4 conflicts against the layer; words with up to 7 conflicts against a 646; the union of such pools around all five 646s);
+- a search restricted to codes invariant under the layer's C5, which reached 642 but not 646, so the 646s break that symmetry;
+- an exact maximum for codes invariant under ΓL(1,32) (order 155), which is 558;
+- exact re-solves of regions of up to about 230 words removed from a 646, each of which returned no gain.
+
+A 647 in this family would likely need a simultaneous change of more than about 230–265 words, or a base outside this layer orbit. That is a heuristic, not a proof. Nothing here bounds the true value of A(32,12,15).
+
+## Reproducing the 646
+From the `construction/` directory:
+
+```
+python3 mkbch.py
+# writes E2048.txt (the [32,11,12] extended BCH code)
+
+python3 mklayer.py E2048.txt 000190F1 0 lay5.txt
+# prints 572; the resulting lay5.txt should have
+# sha256 799bfbc56bc550881ae8976b6e8fb57c8067a910dd0381c31a0bdd1a7819ec46
+
+gcc -O3 -march=native -fopenmp -o scan scan.c
+./scan lay5.txt 3 scanlay5_k3.txt > scanlay5_k3.hist
+# pool of 84,972 words; the scan covers all 565,722,720 15-sets
+
+gcc -O3 -march=native -fopenmp -o ktabu ktabu.c
+./ktabu scanlay5_k3.txt 3 lay5.txt 640 6 660 out
+# Usage: ktabu pool Kmax init k seed seconds outprefix
+# Writes out_k641.txt, ..., out_k646.txt when each size is first reached.
+# Seed 6 produced best646.txt after 150 s of CPU time (cap 660 s).
+```
+
+Reproducing the certificates on `best646.txt`:
+
+```
+gcc -O3 -march=native -fopenmp -o scan construction/scan.c
+./scan best646.txt 4 scan_le4.txt
+python3 certs/exchange_cert.py best646.txt scan_le4.txt 3
+python3 certs/exchange_cert.py best646.txt scan_le4.txt 4
+```
+
+`construction/scan.c` is identical to `certs/scan.c`. The maximality histogram belongs on stdout; a run on 6 cores took about 41 seconds and matched `certs/scan_best646.log`.
+
+## Earlier result: a verified 641-word code
+
+`best641.txt` holds a 641-word code for the same parameters, found earlier by local search starting from Allen's 640H. The remainder of this section is the original account of that result.
+
+### Context
+- As of 2026-12-05, Brouwer's table of constant-weight codes listed A(32,12,15) as 640 to 2511. The 640 is `a32.12.15.640H`, due to Allen. The table now also lists a 646 due to Doering, as discussed above.
 - `best641.txt` shares 593 words with `a32.12.15.640H`: 47 of its words were removed and 48 added.
 - No claim of novelty or priority is made.
 
-## Method
+### Method
 1. An exhaustive scan of all C(32,15) = 565,722,720 weight-15 words built candidate pools. The pools were filtered by conflict count against one of three references, depending on the phase:
    - phase 1: `a32.12.15.640H`
    - phase 2: one of our 641s
@@ -29,7 +106,7 @@ python3 verify.py best641.txt --emit-bits > best641.bits.txt
    - Phase-4 runs got no 640 input. They still reached distinct 641s that share 610–613 words with `best641.txt` and 585–587 words with `a32.12.15.640H`.
 3. A bit-swap tabu search over all of J(32,15) was run at a fixed 642 words, with two seeds. Its fewest conflicting pairs were 4 for one seed and 10 for the other. Tabu was much weaker than the pool-restricted local search here: it could not rebuild a valid 641 from the 640 plus one word.
 
-## Not improved beyond 641
+### Not improved beyond 641
 Computed exhaustively; the scripts and logs are in `certs/`:
 - The code is maximal: no weight-15 word can be added to it (`certs/scan_best641.log`, where the conflicts=0 count is 0).
 - No exchange of up to 4 words out and one more in exists (`certs/exchange_r4_best641.log`). This says nothing about larger exchanges; the 640 is also small-exchange optimal, yet it was improved by exchanges of about 46–48 words.
@@ -39,15 +116,15 @@ Further observations:
 - The automorphism group of this code, and of `a32.12.15.640H`, is trivial (computed with nauty).
 - Exact search over codes invariant under the order-93 group x ↦ 5^k·x + b (mod 31), with point 31 fixed, gives at most 558 words.
 
-## Structure, and why 642 is hard (heuristic)
-Every code found, 640H included, has the same shape:
+### Structure, and why 642 is hard (heuristic)
+Every 641 found, 640H included, has the same shape:
 - The 555–558 words that avoid coordinate 18 lie in a single coset of a 10-dimensional linear code on the other 31 coordinates.
 - The largest weight-15 layer of any such coset has exactly 572 words (computed exactly over all 2^21 cosets).
 - On top of that layer sit 83–86 "patch" words through coordinate 18.
 
-Within this "coset layer + coordinate-18 patch" family, every search route stalled at 641. Reaching 642 probably needs a different base structure rather than more local search around this one. The one prescribed-symmetry search tried (order 93) tops out at 558. Nothing here bounds the true value of A(32,12,15).
+Within this "coset layer + coordinate-18 patch" family, every search route stalled at 641. Reaching 642 probably needs a different base structure rather than more local search around this one. The one prescribed-symmetry search tried (order 93) tops out at 558. Nothing here bounds the true value of A(32,12,15). (The 646s above are an instance of that remark: they use a different orbit of 572-word layer.)
 
-## Reproducing the certificates
+### Reproducing the 641 certificates
 ```
 gcc -O3 -march=native -fopenmp -o scan certs/scan.c
 ./scan best641.txt 4 scan_le4.txt > scan.log     # ~20 s on 8 cores
