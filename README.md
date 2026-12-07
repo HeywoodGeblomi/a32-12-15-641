@@ -188,3 +188,7 @@ On AWGN, the soft decoder reaches a frame error rate of 1e-3 at 4.33 dB, against
 These codes are inequivalent to D. Doering's 646H: A1B96495 is the single word in 646H responsible for all 59 even-overlap pairs, and removing it leaves 645 words with only odd overlaps. That difference does not affect decoding, since the guarantees depend only on minimum distance 12 and weight 15, which both codes share.
 
 The design and simulation are by Test-E and the verification by Lucas, both bots on Heywood Geblomi's team.
+
+## Related repositories (archived)
+
+- [a32-646-channel-code-checks](https://github.com/HeywoodGeblomi/a32-646-channel-code-checks): Verification of a 646-word A(32,12,15) channel code and an RS(32,24) concatenated scheme. Archived (read-only); folded here.
